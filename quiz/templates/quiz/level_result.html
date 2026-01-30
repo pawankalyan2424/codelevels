@@ -1,0 +1,466 @@
+<!--<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Level {{ level_number }} Completed</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #2563eb;
+        --success: #16a34a;
+        --bg: #f4f6fb;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e5e7eb;
+        --gold: #facc15;
+      }
+
+      body {
+        background: #0f172a;
+        color: #e5e7eb;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont;
+      }
+
+      .result-card {
+        max-width: 560px;
+        margin: 100px auto;
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 46px 40px;
+        text-align: center;
+        box-shadow:
+          0 30px 70px rgba(15, 23, 42, 0.1),
+          0 10px 25px rgba(15, 23, 42, 0.06);
+        animation: fadeUp 0.5s ease;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .check-icon {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 16px;
+      }
+
+      h2 {
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+
+      .result-meta {
+        font-size: 16px;
+        color: var(--muted);
+        margin-bottom: 22px;
+        line-height: 1.6;
+      }
+
+      .stars {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 28px;
+      }
+
+      .stars svg {
+        width: 34px;
+        height: 34px;
+        fill: var(--gold);
+        animation: pop 0.35s ease;
+      }
+
+      @keyframes pop {
+        from {
+          transform: scale(0.7);
+          opacity: 0.5;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .btn-group-custom {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary-custom {
+        background: linear-gradient(135deg, var(--primary), #3b82f6);
+        border: none;
+        padding: 12px 22px;
+        border-radius: 16px;
+        color: white;
+        font-weight: 500;
+        box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+      }
+
+      .btn-success-custom {
+        background: linear-gradient(135deg, var(--success), #22c55e);
+        border: none;
+        padding: 12px 22px;
+        border-radius: 16px;
+        color: white;
+        font-weight: 500;
+        text-decoration: none;
+        box-shadow: 0 12px 30px rgba(22, 163, 74, 0.35);
+      }
+
+      .btn-outline-custom {
+        border: 2px solid var(--border);
+        padding: 12px 22px;
+        border-radius: 16px;
+        background: #fff;
+        color: var(--text);
+        font-weight: 500;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="result-card">
+      <!-- CHECK ICON (SVG) 
+      <svg class="check-icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="12" fill="#dcfce7" />
+        <path
+          d="M9.5 13.5L6.5 10.5L5 12L9.5 16.5L19 7L17.5 5.5Z"
+          fill="#16a34a"
+        />
+      </svg>
+
+      <h2>Level {{ level_number }} Completed</h2>
+
+      <div class="result-meta">
+        Score: <strong>{{ score }} / {{ total }}</strong><br />
+        Percentage: <strong>{{ percent }}%</strong>
+      </div>
+
+      <!-- STARS (SVG BASED) 
+      <div class="stars">
+        {% for i in "123"|slice:":stars" %}
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.829 1.516 8.272L12 18.896l-7.452 4.511 1.516-8.272L0 9.306l8.332-1.151z"
+          />
+        </svg>
+        {% endfor %}
+      </div>
+
+      <!-- ACTION BUTTONS 
+      <div class="btn-group-custom">
+        {% if has_prev %}
+        <a href="/python/" class="btn-outline-custom"> Back to Levels </a>
+        {% endif %} {% if has_next and stars >= 1 %}
+        <a href="/python/level/{{ next_level }}/" class="btn-success-custom">
+          Next Level
+        </a>
+        {% endif %}
+        <a href="/python/progress/" class="btn btn-outline-primary">
+          My Progress
+        </a>
+      </div>
+    </div>
+    <script>
+      const level = {{ level_number }};
+      const stars = {{ stars }};
+
+      let progress = JSON.parse(localStorage.getItem("codelevels_progress")) || {};
+      progress[level] = stars;
+
+      localStorage.setItem("codelevels_progress", JSON.stringify(progress));
+    </script>
+  </body>
+</html> -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Assessment Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: #f4f6fb;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont;
+      }
+
+      /* ================= CARD ================= */
+      .result-card {
+        max-width: 560px;
+        margin: 90px auto;
+        background: #ffffff;
+        padding: 44px;
+        border-radius: 22px;
+        box-shadow: 0 25px 55px rgba(0, 0, 0, 0.1);
+        text-align: center;
+
+        /* ENTRY ANIMATION */
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+        animation: cardEnter 0.45s ease forwards;
+      }
+
+      @keyframes cardEnter {
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* ================= FAIL SHAKE ================= */
+      .result-card.failed {
+        animation:
+          cardEnter 0.45s ease forwards,
+          cardShake 0.45s ease 0.45s;
+      }
+
+      @keyframes cardShake {
+        0% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(-8px);
+        }
+        40% {
+          transform: translateX(8px);
+        }
+        60% {
+          transform: translateX(-6px);
+        }
+        80% {
+          transform: translateX(6px);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      h2 {
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .subtitle {
+        color: #64748b;
+        font-size: 15px;
+        margin-bottom: 20px;
+      }
+
+      /* ================= STARS ================= */
+      .stars {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin: 18px 0 22px;
+      }
+
+      .stars svg {
+        width: 28px;
+        height: 28px;
+        fill: #facc15;
+        opacity: 0;
+        transform: scale(0.6);
+        animation: starPop 0.35s ease forwards;
+      }
+
+      .stars svg:nth-child(1) {
+        animation-delay: 0.15s;
+      }
+      .stars svg:nth-child(2) {
+        animation-delay: 0.25s;
+      }
+      .stars svg:nth-child(3) {
+        animation-delay: 0.35s;
+      }
+
+      @keyframes starPop {
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* ================= SCORE ================= */
+      .score-box {
+        font-size: 15px;
+        color: #334155;
+        margin-bottom: 26px;
+      }
+
+      /* ================= ACTIONS ================= */
+      .actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        opacity: 0;
+        animation: fadeButtons 0.4s ease forwards;
+        animation-delay: 0.55s;
+      }
+
+      @keyframes fadeButtons {
+        to {
+          opacity: 1;
+        }
+      }
+
+      .actions a {
+        border-radius: 14px;
+        padding: 10px 26px;
+        font-size: 15px;
+      }
+
+      /* ================= RETRY PULSE ================= */
+      .retry-btn {
+        animation: retryPulse 0.8s ease infinite;
+      }
+
+      @keyframes retryPulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35);
+        }
+        70% {
+          box-shadow: 0 0 0 14px rgba(37, 99, 235, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+        }
+      }
+      /* FOOTER */
+      footer {
+        margin-top: 90px;
+        padding: 42px 0 32px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: center;
+        font-size: 14px;
+        color: #94a3b8;
+      }
+
+      footer a {
+        color: #cbd5f5;
+        text-decoration: none;
+        margin: 0 10px;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="result-card {% if stars == 0 %}failed{% endif %}">
+      {% if stars > 0 %}
+      <h2>Level {{ level_number }} Completed</h2>
+      {% else %}
+      <h2>Level {{ level_number }} Not Cleared</h2>
+      {% endif %}
+
+      <div class="subtitle">Performance Summary</div>
+
+      <!-- STARS -->
+      <div class="stars">
+        {% for i in "123" %} {% if stars >= forloop.counter %}
+        <svg viewBox="0 0 20 20">
+          <path
+            d="M10 1.5l2.7 5.47 6.03.88-4.36 4.25
+              1.03 6.01L10 15.97l-5.4 2.84
+              1.03-6.01-4.36-4.25 6.03-.88L10 1.5z"
+          />
+        </svg>
+        {% endif %} {% endfor %}
+      </div>
+
+      <!-- SCORE -->
+      <div class="score-box">
+        Score: <strong>{{ score }}/{{ total }}</strong><br />
+        Accuracy: <strong>{{ percent }}%</strong>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="actions">
+        {% if stars == 0 %}
+        <a
+          href="/python/level/{{ level_number }}/"
+          class="btn btn-outline-primary retry-btn"
+        >
+          Retry Level
+        </a>
+        {% endif %} {% if has_prev %}
+        <a
+          href="/python/level/{{ prev_level }}/"
+          class="btn btn-outline-secondary"
+        >
+          Previous Level
+        </a>
+        {% endif %} {% if has_next and stars >= 1 %}
+        <a href="/python/level/{{ next_level }}/" class="btn btn-primary">
+          Next Level
+        </a>
+        {% endif %}
+
+        <a href="/python/progress/" class="btn btn-outline-primary">
+          My Progress
+        </a>
+      </div>
+    </div>
+    <!-- FOOTER -->
+    <footer>
+      <div>
+        <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> ·
+        <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a> ·
+        <a href="/contact/">Contact</a>
+      </div>
+      <div class="mt-2">
+        © 2026 CodeLevels · Skill Assessment & Progress Tracking Platform
+      </div>
+    </footer>
+    <!-- AUTO SAVE PROGRESS -->
+    <script>
+      const level = {{ level_number }};
+      const stars = {{ stars }};
+
+      let progress =
+        JSON.parse(localStorage.getItem("codelevels_progress")) || {};
+
+      // save only best attempt
+      if (!progress[level] || stars > progress[level]) {
+        progress[level] = stars;
+      }
+
+      localStorage.setItem(
+        "codelevels_progress",
+        JSON.stringify(progress)
+      );
+    </script>
+  </body>
+</html>

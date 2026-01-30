@@ -1,0 +1,456 @@
+<!--<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Python Levels - Season 1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: radial-gradient(circle at top, #0f172a, #020617);
+        color: #e5e7eb;
+        font-family: "Inter", system-ui;
+      }
+
+      /* HEADER */
+      .page-header {
+        padding: 60px 0 40px;
+        text-align: center;
+      }
+
+      .page-header h1 {
+        font-weight: 800;
+      }
+
+      .page-header p {
+        color: #bebcbc;
+      }
+
+      /* LEVEL CARD */
+      .level-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 26px;
+        height: 100%;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        transition: transform 0.25s ease;
+      }
+
+      .level-card:hover {
+        transform: translateY(-6px);
+      }
+
+      /* LEVEL TITLE */
+      .level-title {
+        color: #202221;
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      /* DIFFICULTY BADGES */
+      .badge-easy {
+        background: #e7f8ee;
+        color: #198754;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+      }
+
+      .badge-medium {
+        background: #fff3e0;
+        color: #fd7e14;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+      }
+
+      .badge-hard {
+        background: #fdecec;
+        color: #dc3545;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+      }
+
+      /* STARS */
+      .stars {
+        display: flex;
+        justify-content: center;
+        margin: 14px 0;
+      }
+
+      .star {
+        width: 20px;
+        height: 20px;
+        fill: #facc15;
+        margin-right: 4px;
+      }
+
+      .star-muted {
+        fill: #e5e7eb;
+      }
+
+      /* BUTTONS */
+      .play-btn {
+        background: #0d6efd;
+        border-radius: 12px;
+        padding: 9px 22px;
+        font-size: 14px;
+      }
+
+      .locked-btn {
+        background: #7b7d80;
+        border-radius: 12px;
+        padding: 9px 22px;
+        font-size: 14px;
+        cursor: not-allowed;
+      }
+      #bnt {
+        color: #494a4b;
+      }
+    </style>
+  </head>
+
+  <body>
+     PAGE HEADER 
+    <div class="page-header">
+      <h1>Python Levels - Season 1</h1>
+      <p>Assess your Python knowledge from basic to advanced</p>
+    </div>
+
+     LEVEL GRID 
+    <div class="container pb-5">
+      <div class="row g-4">
+        {% for l in levels %}
+        <div class="col-md-4 col-sm-6">
+          <div class="level-card">
+            <div class="level-title">Level {{ l.level_number }}</div>
+
+             Difficulty 
+            <div class="mt-2">
+              {% if l.difficulty == "Easy" %}
+              <span class="badge-easy">Easy</span>
+              {% elif l.difficulty == "Medium" %}
+              <span class="badge-medium">Medium</span>
+              {% else %}
+              <span class="badge-hard">Hard</span>
+              {% endif %}
+            </div>
+
+             Stars (SVG ONLY) -->
+<!--<div class="stars">
+              {% for i in "123" %} {% if l.stars|default:0 >= forloop.counter %}
+              <svg class="star" viewBox="0 0 20 20">
+                <path
+                  d="M10 1.5l2.7 5.47 6.03.88-4.36 4.25 1.03 6.01L10 15.97l-5.4 2.84 1.03-6.01-4.36-4.25 6.03-.88L10 1.5z"
+                />
+              </svg>
+              {% else %}
+              <svg class="star star-muted" viewBox="0 0 20 20">
+                <path
+                  d="M10 1.5l2.7 5.47 6.03.88-4.36 4.25 1.03 6.01L10 15.97l-5.4 2.84 1.03-6.01-4.36-4.25 6.03-.88L10 1.5z"
+                />
+              </svg>
+              {% endif %} {% endfor %}
+            </div>
+
+            {% if not l.stars or l.stars == 0 %}
+            <div class="text-muted small">Not rated yet</div>
+            {% endif %}  -->
+
+<!-- Action 
+            <div class="mt-3">
+              {% if l.unlocked %}
+              <a
+                href="/python/level/{{ l.level_number }}/"
+                class="btn play-btn"
+              >
+                Start Assessment
+              </a>
+              {% else %}
+              <button class="btn locked-btn" id="bnt" disabled>Locked</button>
+              {% endif %}
+            </div> -->
+<!-- STATUS 
+            <div class="status">
+              <button class="locked-btn" disabled>Locked</button>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+     DEVICE-BASED UNLOCK LOGIC
+    <script>
+      // Read progress from localStorage
+      const progress =
+        JSON.parse(localStorage.getItem("codelevels_progress")) || {};
+
+      document.querySelectorAll(".level-card").forEach((card) => {
+        const level = parseInt(card.dataset.level);
+        const status = card.querySelector(".status");
+
+        // Unlock rule:
+        // Level 1 always unlocked
+        // Other levels unlocked only if previous level >= 1 star on SAME device
+        if (level === 1 || progress[level - 1] >= 1) {
+          card.classList.remove("locked");
+          status.innerHTML = `
+            <a href="/python/level/${level}/" class="play-btn">
+              Start Assessment
+            </a>
+          `;
+        }
+      });
+    </script>
+  </body>
+</html> -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Python Levels – CodeLevels</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-main: #020617;
+        --bg-soft: #0f172a;
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --border-soft: rgba(255, 255, 255, 0.08);
+        --primary: #2563eb;
+        --muted: #94a3b8;
+      }
+
+      body {
+        background: radial-gradient(
+          circle at top,
+          var(--bg-soft),
+          var(--bg-main)
+        );
+        color: #e5e7eb;
+        font-family:
+          system-ui,
+          -apple-system;
+      }
+
+      /* HEADER */
+      .page-header {
+        text-align: center;
+        padding: 80px 0 55px;
+      }
+      .page-header h1 {
+        font-weight: 900;
+        letter-spacing: -0.5px;
+      }
+      .page-header p {
+        color: var(--muted);
+        max-width: 680px;
+        margin: 10px auto 0;
+      }
+
+      /* LEVEL CARD */
+      .level-card {
+        background: linear-gradient(180deg, var(--card-bg), transparent);
+        border: 1px solid var(--border-soft);
+        border-radius: 22px;
+        padding: 28px 26px 30px;
+        text-align: center;
+        height: 100%;
+        position: relative;
+        transition: 0.35s ease;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        overflow: hidden;
+      }
+
+      .level-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 35px 80px rgba(0, 0, 0, 0.55);
+      }
+
+      /* LOCKED */
+      .level-card.locked {
+        opacity: 0.45;
+        transform: none !important;
+        box-shadow: none;
+      }
+
+      .level-card.locked::after {
+        content: "Locked";
+        position: absolute;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.55);
+        backdrop-filter: blur(3px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 0.4px;
+        color: #9ca3af;
+      }
+
+      /* TITLE */
+      .level-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      /* DIFFICULTY */
+      .diff {
+        font-size: 12px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        display: inline-block;
+        margin-bottom: 14px;
+      }
+      .easy {
+        background: #063d1d;
+        color: #4ade80;
+      }
+      .medium {
+        background: #3a2600;
+        color: #fdba74;
+      }
+      .hard {
+        background: #3f0f0f;
+        color: #f87171;
+      }
+
+      /* STARS */
+      .stars {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin: 14px 0 18px;
+      }
+      .star {
+        width: 18px;
+        height: 18px;
+        fill: #facc15;
+      }
+      .star-muted {
+        fill: #334155;
+      }
+
+      /* CTA */
+      .play-btn {
+        background: linear-gradient(135deg, var(--primary), #3b82f6);
+        color: #fff;
+        padding: 10px 28px;
+        border-radius: 14px;
+        font-size: 14px;
+        display: inline-block;
+        text-decoration: none;
+        box-shadow: 0 12px 30px rgba(37, 99, 235, 0.45);
+      }
+
+      .play-btn:hover {
+        filter: brightness(1.05);
+      }
+      /* FOOTER */
+      footer {
+        margin-top: 90px;
+        padding: 42px 0 32px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: center;
+        font-size: 14px;
+        color: #94a3b8;
+      }
+
+      footer a {
+        color: #cbd5f5;
+        text-decoration: none;
+        margin: 0 10px;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <section class="page-header">
+      <h1>Python Assessment</h1>
+      <p>
+        Evaluate your Python knowledge through structured, progressive levels —
+        from fundamentals to advanced logic.
+      </p>
+    </section>
+
+    <!-- LEVEL GRID -->
+    <section class="container pb-5">
+      <div class="row g-4">
+        {% for l in levels %}
+        <div class="col-md-4 col-sm-6">
+          <div class="level-card locked" data-level="{{ l.level_number }}">
+            <div class="level-title">Level {{ l.level_number }}</div>
+
+            <span
+              class="diff {% if l.difficulty == 'Easy' %}easy {% elif l.difficulty == 'Medium' %}medium {% else %}hard{% endif %}"
+            >
+              {{ l.difficulty }}
+            </span>
+
+            <div class="stars" data-stars></div>
+
+            <div class="status mt-2"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    <!-- FOOTER -->
+    <footer>
+      <div>
+        <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> ·
+        <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a> ·
+        <a href="/contact/">Contact</a>
+      </div>
+      <div class="mt-2">
+        © 2026 CodeLevels · Skill Assessment & Progress Tracking Platform
+      </div>
+    </footer>
+    <script>
+      const progress =
+        JSON.parse(localStorage.getItem("codelevels_progress")) || {};
+
+      document.querySelectorAll(".level-card").forEach((card) => {
+        const lvl = Number(card.dataset.level);
+        const starsBox = card.querySelector("[data-stars]");
+        const statusBox = card.querySelector(".status");
+        const stars = progress[lvl] || 0;
+
+        starsBox.innerHTML = "";
+        for (let i = 1; i <= 3; i++) {
+          starsBox.innerHTML += `
+          <svg class="star ${i <= stars ? "" : "star-muted"}" viewBox="0 0 20 20">
+            <path d="M10 1.5l2.7 5.47 6.03.88-4.36 4.25
+            1.03 6.01L10 15.97l-5.4 2.84
+            1.03-6.01-4.36-4.25 6.03-.88L10 1.5z"/>
+          </svg>`;
+        }
+
+        if (lvl === 1 || progress[lvl - 1] >= 1) {
+          card.classList.remove("locked");
+          statusBox.innerHTML = `<a href="/python/level/${lvl}/" class="play-btn">Start Assessment</a>`;
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CodeLevels – Skill Assessment Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-dark: #020617;
+        --bg-soft: #0f172a;
+        --primary: #2563eb;
+        --text-soft: #94a3b8;
+        --glass-border: rgba(255, 255, 255, 0.08);
+      }
+
+      body {
+        background: radial-gradient(
+          1200px 600px at top,
+          var(--bg-soft),
+          var(--bg-dark)
+        );
+        color: #e5e7eb;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont;
+      }
+
+      /* HERO */
+      .hero {
+        padding: 120px 0 70px;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 58px;
+        font-weight: 900;
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        max-width: 800px;
+        margin: 22px auto 0;
+        font-size: 18px;
+        color: var(--text-soft);
+        line-height: 1.6;
+      }
+
+      .hero-line {
+        width: 110px;
+        height: 4px;
+        margin: 26px auto 0;
+        background: linear-gradient(90deg, var(--primary), #3b82f6);
+        border-radius: 99px;
+        box-shadow: 0 0 26px rgba(37, 99, 235, 0.55);
+      }
+
+      /* STATS */
+      .stats {
+        margin-top: 42px;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        color: #cbd5f5;
+        font-size: 14px;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 20px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      /* SECTION */
+      .section-title {
+        text-align: center;
+        margin: 80px 0 45px;
+      }
+
+      .section-title h3 {
+        font-weight: 700;
+      }
+
+      .section-title p {
+        color: var(--text-soft);
+        margin-top: 6px;
+      }
+
+      /* CARDS */
+      .skill-card {
+        background: #020617;
+        border: 1px solid var(--glass-border);
+        border-radius: 26px;
+        padding: 38px;
+        height: 100%;
+        text-align: center;
+        transition: 0.35s ease;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .skill-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          120deg,
+          transparent,
+          rgba(255, 255, 255, 0.07),
+          transparent
+        );
+        transform: translateX(-120%);
+        transition: 0.6s;
+      }
+
+      .skill-card:hover::before {
+        transform: translateX(120%);
+      }
+
+      .skill-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 35px 85px rgba(0, 0, 0, 0.65);
+      }
+
+      .skill-title {
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .skill-desc {
+        font-size: 14px;
+        color: var(--text-soft);
+        margin: 14px 0 30px;
+        line-height: 1.6;
+      }
+
+      .btn-primary-custom {
+        background: linear-gradient(135deg, var(--primary), #3b82f6);
+        color: #fff;
+        border-radius: 16px;
+        padding: 13px;
+        border: none;
+        width: 100%;
+        font-size: 15px;
+        box-shadow: 0 16px 40px rgba(37, 99, 235, 0.45);
+      }
+
+      .btn-primary-custom:hover {
+        filter: brightness(1.05);
+      }
+
+      .btn-locked {
+        background: #1f2937;
+        color: #9ca3af;
+        border-radius: 16px;
+        padding: 13px;
+        width: 100%;
+        border: none;
+        cursor: not-allowed;
+      }
+
+      /* FOOTER */
+      footer {
+        margin-top: 90px;
+        padding: 42px 0 32px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: center;
+        font-size: 14px;
+        color: #94a3b8;
+      }
+
+      footer a {
+        color: #cbd5f5;
+        text-decoration: none;
+        margin: 0 10px;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HERO -->
+    <section class="hero">
+      <h1>CodeLevels</h1>
+      <p>
+        A free skill assessment platform for students to evaluate their
+        programming knowledge honestly — without tutorials, distractions, or
+        forced learning paths.
+      </p>
+      <div class="hero-line"></div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>150+</strong>
+          Python Questions
+        </div>
+        <div class="stat">
+          <strong>15</strong>
+          Progressive Levels
+        </div>
+        <div class="stat">
+          <strong>100%</strong>
+          Free Assessment
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="container pb-5">
+      <div class="section-title">
+        <h3>Choose a Skill to Evaluate</h3>
+        <p>Select a subject based on what you already know.</p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <!-- PYTHON -->
+        <div class="col-md-4">
+          <div class="skill-card">
+            <div class="skill-title">Python</div>
+            <div class="skill-desc">
+              Assess your Python fundamentals, logic, and problem-solving skills
+              through a structured, level-based assessment.
+            </div>
+            <a href="/python/" class="btn btn-primary-custom">
+              Start Python Skill Assessment
+            </a>
+          </div>
+        </div>
+
+        <!-- JAVA -->
+        <div class="col-md-4">
+          <div class="skill-card">
+            <div class="skill-title">Java</div>
+            <div class="skill-desc">
+              Object-oriented principles and syntax-based skill evaluation for
+              Java learners.
+            </div>
+            <button class="btn btn-locked">Assessment Coming Soon</button>
+          </div>
+        </div>
+
+        <!-- WEB -->
+        <div class="col-md-4">
+          <div class="skill-card">
+            <div class="skill-title">Web Development</div>
+            <div class="skill-desc">
+              HTML, CSS, and JavaScript knowledge assessment for frontend
+              basics.
+            </div>
+            <button class="btn btn-locked">Assessment Coming Soon</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- seo-->
+    <section class="container mt-5 text-center">
+      <p class="text-muted">
+        Popular assessments:
+        <a href="/python-skill-test/">Python Skill Test</a> ·
+        <a href="/python-quiz-for-beginners/">Python Quiz</a> ·
+        <a href="/check-python-knowledge/">Check Python Knowledge</a>
+        <a href="/python-mcq-test/">Python MCQ Test</a>
+        <a href="/programming-skill-assessment/">Programming-Skill-Ass</a>
+      </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>
+        <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> ·
+        <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a> ·
+        <a href="/contact/">Contact</a>
+      </div>
+      <div class="mt-2">
+        © 2026 CodeLevels · Skill Assessment & Progress Tracking Platform
+      </div>
+    </footer>
+  </body>
+</html>
